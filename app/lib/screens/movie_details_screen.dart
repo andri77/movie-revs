@@ -53,11 +53,18 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.network(
-              'https://image.tmdb.org/t/p/w500/${widget.movie.posterPath}',
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
+            widget.movie.posterPath != null
+                ? Image.network(
+                    'https://image.tmdb.org/t/p/w500/${widget.movie.posterPath!}',
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  )
+                : Container(
+                    width: double.infinity,
+                    height: 500,
+                    color: Colors.grey,
+                    child: const Icon(Icons.movie, size: 100),
+                  ),
             const SizedBox(height: 16.0),
             Text(
               widget.movie.title,
@@ -65,7 +72,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
             ),
             const SizedBox(height: 8.0),
             Text(
-              widget.movie.overview,
+              widget.movie.overview ?? 'No overview available.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16.0),

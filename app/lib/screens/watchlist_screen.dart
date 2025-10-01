@@ -45,13 +45,24 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                   itemBuilder: (context, index) {
                     final movie = _movies[index];
                     return ListTile(
-                      leading: Image.network(
-                        'https://image.tmdb.org/t/p/w500/${movie.posterPath}',
-                        width: 50,
-                        fit: BoxFit.cover,
-                      ),
+                      leading: movie.posterPath != null
+                          ? Image.network(
+                              'https://image.tmdb.org/t/p/w500/${movie.posterPath!}',
+                              width: 50,
+                              fit: BoxFit.cover,
+                            )
+                          : Container(
+                              width: 50,
+                              height: 75,
+                              color: Colors.grey,
+                              child: const Icon(Icons.movie),
+                            ),
                       title: Text(movie.title),
-                      subtitle: Text(movie.overview),
+                      subtitle: Text(
+                        movie.overview ?? 'No overview available.',
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       trailing: IconButton(
                         icon: const Icon(Icons.delete),
                         onPressed: () => _removeFromWatchlist(movie.id),

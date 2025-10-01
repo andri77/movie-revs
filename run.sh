@@ -9,7 +9,7 @@ flutter pub get
 cd ..
 
 echo "Starting the server in the background..."
-python summary_server.py &
+python3 summary_server.py &
 SERVER_PID=$!
 
 echo "Waiting for server to start (5 seconds)..."

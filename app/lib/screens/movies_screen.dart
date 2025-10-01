@@ -67,13 +67,24 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 final movie = _movies[index];
                 final isWatchlisted = _watchlistMovieIds.contains(movie.id);
                 return ListTile(
-                  leading: Image.network(
-                    'https://image.tmdb.org/t/p/w500/${movie.posterPath}',
-                    width: 50,
-                    fit: BoxFit.cover,
-                  ),
+                  leading: movie.posterPath != null
+                      ? Image.network(
+                          'https://image.tmdb.org/t/p/w500/${movie.posterPath!}',
+                          width: 50,
+                          fit: BoxFit.cover,
+                        )
+                      : Container(
+                          width: 50,
+                          height: 75,
+                          color: Colors.grey,
+                          child: const Icon(Icons.movie),
+                        ),
                   title: Text(movie.title),
-                  subtitle: Text(movie.overview),
+                  subtitle: Text(
+                    movie.overview ?? 'No overview available.',
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   trailing: IconButton(
                     icon: Icon(
                       isWatchlisted ? Icons.favorite : Icons.favorite_border,
